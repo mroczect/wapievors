@@ -1,4 +1,4 @@
-// <modgen:start>
+
 pub mod send_button;
 pub mod send_contact;
 pub mod send_list;
@@ -22,4 +22,4 @@ pub use send_status::*;
 pub use send_sticker::*;
 pub use send_text::*;
 pub use send_whatsapp_audio::*;
-// <modgen:end>
+

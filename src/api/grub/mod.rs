@@ -1,4 +1,4 @@
-// <modgen:start>
+
 pub mod create_group;
 pub mod delete_bot_evolution;
 pub mod delete_bot_flowise;
@@ -30,4 +30,4 @@ pub use update_group_description::*;
 pub use update_group_members::*;
 pub use update_group_settings::*;
 pub use update_group_subject::*;
-// <modgen:end>
+

@@ -1,4 +1,4 @@
-// <modgen:start>
+
 pub mod archive_chat;
 pub mod delete_message_for_everyone;
 pub mod fetch_business_profile;
@@ -42,4 +42,4 @@ pub use update_profile_name::*;
 pub use update_profile_picture::*;
 pub use update_profile_status::*;
 pub use whatsapp_numbers::*;
-// <modgen:end>
+
