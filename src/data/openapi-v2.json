@@ -21,9 +21,7 @@
       "post": {
         "operationId": "createInstance",
         "summary": "Create Instance",
-        "tags": [
-          "Instance Controller"
-        ],
+        "tags": ["Instance Controller"],
         "deprecated": false,
         "security": [
           {
@@ -36,10 +34,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "instanceName",
-                  "integration"
-                ],
+                "required": ["instanceName", "integration"],
                 "properties": {
                   "instanceName": {
                     "type": "string",
@@ -60,10 +55,7 @@
                   "integration": {
                     "type": "string",
                     "description": "WhatsApp engine",
-                    "enum": [
-                      "WHATSAPP-BAILEYS",
-                      "WHATSAPP-BUSINESS"
-                    ]
+                    "enum": ["WHATSAPP-BAILEYS", "WHATSAPP-BUSINESS"]
                   },
                   "rejectCall": {
                     "type": "boolean",
@@ -467,9 +459,7 @@
       "get": {
         "operationId": "fetchInstances",
         "summary": "Fetch Instances",
-        "tags": [
-          "Instance Controller"
-        ],
+        "tags": ["Instance Controller"],
         "deprecated": false,
         "security": [
           {
@@ -556,9 +546,7 @@
                       }
                     }
                   ],
-                  "required": [
-                    "message"
-                  ]
+                  "required": ["message"]
                 }
               }
             }
@@ -570,9 +558,7 @@
       "get": {
         "operationId": "instanceConnect",
         "summary": "Instances Connect",
-        "tags": [
-          "Instance Controller"
-        ],
+        "tags": ["Instance Controller"],
         "deprecated": false,
         "security": [
           {
@@ -677,9 +663,7 @@
       "put": {
         "operationId": "restartInstance",
         "summary": "Restart Instance",
-        "tags": [
-          "Instance Controller"
-        ],
+        "tags": ["Instance Controller"],
         "deprecated": false,
         "security": [
           {
@@ -778,9 +762,7 @@
       "get": {
         "operationId": "connectionState",
         "summary": "Connection State",
-        "tags": [
-          "Instance Controller"
-        ],
+        "tags": ["Instance Controller"],
         "deprecated": false,
         "security": [
           {
@@ -879,9 +861,7 @@
       "delete": {
         "operationId": "logoutInstance",
         "summary": "Logout Instance",
-        "tags": [
-          "Instance Controller"
-        ],
+        "tags": ["Instance Controller"],
         "deprecated": false,
         "security": [
           {
@@ -985,9 +965,7 @@
       "delete": {
         "operationId": "deleteInstance",
         "summary": "Delete Instance",
-        "tags": [
-          "Instance Controller"
-        ],
+        "tags": ["Instance Controller"],
         "deprecated": false,
         "security": [
           {
@@ -1091,9 +1069,7 @@
       "post": {
         "operationId": "setPresence",
         "summary": "Set Presence",
-        "tags": [
-          "Instance Controller"
-        ],
+        "tags": ["Instance Controller"],
         "deprecated": false,
         "security": [
           {
@@ -1117,16 +1093,11 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "presence"
-                ],
+                "required": ["presence"],
                 "properties": {
                   "presence": {
                     "type": "string",
-                    "enum": [
-                      "available",
-                      "unavailable"
-                    ]
+                    "enum": ["available", "unavailable"]
                   }
                 }
               }
@@ -1186,9 +1157,7 @@
       "post": {
         "operationId": "setWebhook",
         "summary": "Set Webhook",
-        "tags": [
-          "Webhook Controller"
-        ],
+        "tags": ["Webhook Controller"],
         "deprecated": false,
         "security": [
           {
@@ -1317,9 +1286,7 @@
                       "instanceName": "teste-docs",
                       "webhook": {
                         "url": "https://example.com",
-                        "events": [
-                          "APPLICATION_STARTUP"
-                        ],
+                        "events": ["APPLICATION_STARTUP"],
                         "enabled": true
                       }
                     }
@@ -1335,9 +1302,7 @@
       "get": {
         "operationId": "findWebhook",
         "summary": "Find Webhook",
-        "tags": [
-          "Webhook Controller"
-        ],
+        "tags": ["Webhook Controller"],
         "deprecated": false,
         "security": [
           {
@@ -1383,9 +1348,7 @@
                   "example": {
                     "enabled": true,
                     "url": "https://example.com",
-                    "events": [
-                      "APPLICATION_STARTUP"
-                    ]
+                    "events": ["APPLICATION_STARTUP"]
                   }
                 }
               }
@@ -1398,9 +1361,7 @@
       "post": {
         "operationId": "setSettings",
         "summary": "Set Settings",
-        "tags": [
-          "Settings Controller"
-        ],
+        "tags": ["Settings Controller"],
         "deprecated": false,
         "security": [
           {
@@ -1538,9 +1499,7 @@
       "get": {
         "operationId": "findWebhook",
         "summary": "Find Webhook",
-        "tags": [
-          "Webhook Controller"
-        ],
+        "tags": ["Webhook Controller"],
         "deprecated": false,
         "security": [
           {
@@ -1611,9 +1570,7 @@
       "post": {
         "operationId": "sendText",
         "summary": "Send Text",
-        "tags": [
-          "Message Controller"
-        ],
+        "tags": ["Message Controller"],
         "deprecated": false,
         "security": [
           {
@@ -1637,10 +1594,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "number",
-                  "text"
-                ],
+                "required": ["number", "text"],
                 "properties": {
                   "number": {
                     "type": "string",
@@ -1666,9 +1620,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "enum": [
-                        "{{remoteJID}}"
-                      ]
+                      "enum": ["{{remoteJID}}"]
                     },
                     "description": "Numbers to mention"
                   },
@@ -1773,9 +1725,7 @@
       "post": {
         "operationId": "sendMedia",
         "summary": "Send Media",
-        "tags": [
-          "Message Controller"
-        ],
+        "tags": ["Message Controller"],
         "deprecated": false,
         "security": [
           {
@@ -1848,9 +1798,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "enum": [
-                        "{{remoteJID}}"
-                      ]
+                      "enum": ["{{remoteJID}}"]
                     },
                     "description": "Numbers to mention"
                   },
@@ -2018,9 +1966,7 @@
       "post": {
         "operationId": "sendWhatsAppAudio",
         "summary": "Send WhatsApp Audio",
-        "tags": [
-          "Message Controller"
-        ],
+        "tags": ["Message Controller"],
         "deprecated": false,
         "security": [
           {
@@ -2044,10 +1990,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "number",
-                  "audio"
-                ],
+                "required": ["number", "audio"],
                 "properties": {
                   "number": {
                     "type": "string",
@@ -2073,9 +2016,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "enum": [
-                        "{{remoteJID}}"
-                      ]
+                      "enum": ["{{remoteJID}}"]
                     },
                     "description": "Numbers to mention"
                   },
@@ -2228,9 +2169,7 @@
       "post": {
         "operationId": "sendSticker",
         "summary": "Send Sticker",
-        "tags": [
-          "Message Controller"
-        ],
+        "tags": ["Message Controller"],
         "deprecated": false,
         "security": [
           {
@@ -2254,10 +2193,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "number",
-                  "sticker"
-                ],
+                "required": ["number", "sticker"],
                 "properties": {
                   "number": {
                     "type": "string",
@@ -2283,9 +2219,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "enum": [
-                        "{{remoteJID}}"
-                      ]
+                      "enum": ["{{remoteJID}}"]
                     },
                     "description": "Numbers to mention"
                   },
@@ -2329,9 +2263,7 @@
       "post": {
         "operationId": "sendStatus",
         "summary": "Send Status",
-        "tags": [
-          "Message Controller"
-        ],
+        "tags": ["Message Controller"],
         "deprecated": false,
         "security": [
           {
@@ -2368,11 +2300,7 @@
                   "type": {
                     "type": "string",
                     "description": "status type",
-                    "enum": [
-                      "text",
-                      "image",
-                      "audio"
-                    ]
+                    "enum": ["text", "image", "audio"]
                   },
                   "content": {
                     "type": "string",
@@ -2399,9 +2327,7 @@
                     "description": "Numbers to send status",
                     "items": {
                       "type": "string",
-                      "enum": [
-                        "{{remoteJID}}"
-                      ]
+                      "enum": ["{{remoteJID}}"]
                     }
                   }
                 }
@@ -2500,9 +2426,7 @@
       "post": {
         "operationId": "sendLocation",
         "summary": "Send Location",
-        "tags": [
-          "Message Controller"
-        ],
+        "tags": ["Message Controller"],
         "deprecated": false,
         "security": [
           {
@@ -2570,9 +2494,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "enum": [
-                        "{{remoteJID}}"
-                      ]
+                      "enum": ["{{remoteJID}}"]
                     },
                     "description": "Numbers to mention"
                   },
@@ -2702,9 +2624,7 @@
       "post": {
         "operationId": "sendContact",
         "summary": "Send Contact",
-        "tags": [
-          "Message Controller"
-        ],
+        "tags": ["Message Controller"],
         "deprecated": false,
         "security": [
           {
@@ -2728,10 +2648,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "number",
-                  "contact"
-                ],
+                "required": ["number", "contact"],
                 "properties": {
                   "number": {
                     "type": "string",
@@ -2869,9 +2786,7 @@
       "post": {
         "operationId": "sendReaction",
         "summary": "Send Reaction",
-        "tags": [
-          "Message Controller"
-        ],
+        "tags": ["Message Controller"],
         "deprecated": false,
         "security": [
           {
@@ -3027,9 +2942,7 @@
       "post": {
         "operationId": "sendPoll",
         "summary": "Send Poll",
-        "tags": [
-          "Message Controller"
-        ],
+        "tags": ["Message Controller"],
         "deprecated": false,
         "security": [
           {
@@ -3053,12 +2966,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "number",
-                  "name",
-                  "selectableCount",
-                  "values"
-                ],
+                "required": ["number", "name", "selectableCount", "values"],
                 "properties": {
                   "number": {
                     "type": "string",
@@ -3076,11 +2984,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "enum": [
-                        "Question 1",
-                        "Question 2",
-                        "Question 3"
-                      ]
+                      "enum": ["Question 1", "Question 2", "Question 3"]
                     },
                     "description": "Values for question"
                   },
@@ -3100,9 +3004,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "enum": [
-                        "{{remoteJID}}"
-                      ]
+                      "enum": ["{{remoteJID}}"]
                     },
                     "description": "Numbers to mention"
                   },
@@ -3252,9 +3154,7 @@
       "post": {
         "operationId": "sendList",
         "summary": "Send List",
-        "tags": [
-          "Message Controller"
-        ],
+        "tags": ["Message Controller"],
         "deprecated": false,
         "security": [
           {
@@ -3355,9 +3255,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "enum": [
-                        "{{remoteJID}}"
-                      ]
+                      "enum": ["{{remoteJID}}"]
                     },
                     "description": "Numbers to mention"
                   },
@@ -3507,9 +3405,7 @@
       "post": {
         "operationId": "sendList",
         "summary": "Send Buttons",
-        "tags": [
-          "Message Controller"
-        ],
+        "tags": ["Message Controller"],
         "deprecated": false,
         "security": [
           {
@@ -3593,9 +3489,7 @@
                     "type": "array",
                     "items": {
                       "type": "string",
-                      "enum": [
-                        "{{remoteJID}}"
-                      ]
+                      "enum": ["{{remoteJID}}"]
                     },
                     "description": "Numbers to mention"
                   },
@@ -3745,9 +3639,7 @@
       "post": {
         "operationId": "whatsappNumbers",
         "summary": "WhatsApp Numbers",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -3827,9 +3719,7 @@
       "post": {
         "operationId": "markMessageAsRead",
         "summary": "Mark Message As Read",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -3853,9 +3743,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "readMessages"
-                ],
+                "required": ["readMessages"],
                 "properties": {
                   "readMessages": {
                     "type": "array",
@@ -3915,9 +3803,7 @@
       "post": {
         "operationId": "markMessageAsRead",
         "summary": "Mark Message As Unread",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -3941,10 +3827,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "lastMessage",
-                  "chat"
-                ],
+                "required": ["lastMessage", "chat"],
                 "properties": {
                   "lastMessage": {
                     "type": "array",
@@ -4008,9 +3891,7 @@
       "post": {
         "operationId": "archiveChat",
         "summary": "Archive Chat",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4034,26 +3915,16 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "lastMessage",
-                  "archive",
-                  "chat"
-                ],
+                "required": ["lastMessage", "archive", "chat"],
                 "properties": {
                   "lastMessage": {
                     "type": "object",
                     "description": "Messages to be mark as read",
-                    "required": [
-                      "key"
-                    ],
+                    "required": ["key"],
                     "properties": {
                       "key": {
                         "type": "object",
-                        "required": [
-                          "remoteJid",
-                          "fromMe",
-                          "id"
-                        ],
+                        "required": ["remoteJid", "fromMe", "id"],
                         "properties": {
                           "remoteJid": {
                             "type": "string",
@@ -4116,9 +3987,7 @@
       "delete": {
         "operationId": "deleteMessageForEveryone",
         "summary": "Delete Message For Everyone",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4142,12 +4011,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "id",
-                  "remoteJid",
-                  "fromMe",
-                  "paticipant"
-                ],
+                "required": ["id", "remoteJid", "fromMe", "paticipant"],
                 "properties": {
                   "id": {
                     "type": "string",
@@ -4270,9 +4134,7 @@
       "post": {
         "operationId": "sendPresence",
         "summary": "Send Presence",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4296,10 +4158,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "number",
-                  "options"
-                ],
+                "required": ["number", "options"],
                 "properties": {
                   "number": {
                     "type": "string",
@@ -4307,11 +4166,7 @@
                   },
                   "options": {
                     "type": "object",
-                    "required": [
-                      "delay",
-                      "presence",
-                      "number"
-                    ],
+                    "required": ["delay", "presence", "number"],
                     "properties": {
                       "delay": {
                         "type": "integer",
@@ -4320,10 +4175,7 @@
                       "presence": {
                         "type": "string",
                         "description": "Presence type",
-                        "enum": [
-                          "composing",
-                          "recording"
-                        ]
+                        "enum": ["composing", "recording"]
                       },
                       "number": {
                         "type": "string",
@@ -4348,9 +4200,7 @@
       "post": {
         "operationId": "updateBlockStatus",
         "summary": "Update block status",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4374,10 +4224,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "number",
-                  "status"
-                ],
+                "required": ["number", "status"],
                 "properties": {
                   "number": {
                     "type": "string",
@@ -4404,9 +4251,7 @@
       "post": {
         "operationId": "fetchProfilePictureUrl",
         "summary": "Fetch Profile Picture URL",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4430,9 +4275,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "number"
-                ],
+                "required": ["number"],
                 "properties": {
                   "number": {
                     "type": "string",
@@ -4475,9 +4318,7 @@
       "post": {
         "operationId": "findContacts",
         "summary": "Find Contacts",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4501,9 +4342,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "where"
-                ],
+                "required": ["where"],
                 "properties": {
                   "where": {
                     "type": "object",
@@ -4531,9 +4370,7 @@
       "post": {
         "operationId": "getBase64FromMediaMessage",
         "summary": "Get Base64 From Media Message",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4557,10 +4394,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "message",
-                  "convertToMp4"
-                ],
+                "required": ["message", "convertToMp4"],
                 "properties": {
                   "message": {
                     "type": "object",
@@ -4597,9 +4431,7 @@
       "post": {
         "operationId": "findMessages",
         "summary": "Find Messages",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4655,9 +4487,7 @@
       "post": {
         "operationId": "findStatusMessage",
         "summary": "Find Status Message",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4681,9 +4511,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "where"
-                ],
+                "required": ["where"],
                 "properties": {
                   "where": {
                     "type": "object",
@@ -4727,9 +4555,7 @@
       "post": {
         "operationId": "updateMessage",
         "summary": "Update Message",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4753,11 +4579,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "number",
-                  "text",
-                  "key"
-                ],
+                "required": ["number", "text", "key"],
                 "properties": {
                   "number": {
                     "type": "integer",
@@ -4801,9 +4623,7 @@
       "post": {
         "operationId": "findChats",
         "summary": "Find Chats",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4834,9 +4654,7 @@
       "post": {
         "operationId": "fetchBusinessProfile",
         "summary": "Fetch Business Profile",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4860,9 +4678,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "number"
-                ],
+                "required": ["number"],
                 "properties": {
                   "number": {
                     "type": "string",
@@ -4885,9 +4701,7 @@
       "post": {
         "operationId": "fetchBusinessProfile",
         "summary": "Fetch Business Profile",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4911,9 +4725,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "number"
-                ],
+                "required": ["number"],
                 "properties": {
                   "number": {
                     "type": "string",
@@ -4936,9 +4748,7 @@
       "post": {
         "operationId": "updateProfileName",
         "summary": "Update Profile Name",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -4962,9 +4772,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "name"
-                ],
+                "required": ["name"],
                 "properties": {
                   "name": {
                     "type": "string",
@@ -4987,9 +4795,7 @@
       "post": {
         "operationId": "updateProfileStatus",
         "summary": "Update Profile Status",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5013,9 +4819,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "status"
-                ],
+                "required": ["status"],
                 "properties": {
                   "status": {
                     "type": "string",
@@ -5038,9 +4842,7 @@
       "post": {
         "operationId": "updateProfilePicture",
         "summary": "Update Profile Picture",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5064,9 +4866,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "picture"
-                ],
+                "required": ["picture"],
                 "properties": {
                   "picture": {
                     "type": "string",
@@ -5089,9 +4889,7 @@
       "delete": {
         "operationId": "removeProfilePicture",
         "summary": "Remove Profile Picture",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5122,9 +4920,7 @@
       "get": {
         "operationId": "fetchPrivacySettings",
         "summary": "Fetch Privacy Settings",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5155,9 +4951,7 @@
       "post": {
         "operationId": "updatePrivacySettings",
         "summary": "Update Privacy Settings",
-        "tags": [
-          "Chat Controller"
-        ],
+        "tags": ["Chat Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5192,52 +4986,27 @@
                 "properties": {
                   "readreceipts": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "none"
-                    ]
+                    "enum": ["all", "none"]
                   },
                   "profile": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "contacts",
-                      "contact_blacklist",
-                      "none"
-                    ]
+                    "enum": ["all", "contacts", "contact_blacklist", "none"]
                   },
                   "status": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "contacts",
-                      "contact_blacklist",
-                      "none"
-                    ]
+                    "enum": ["all", "contacts", "contact_blacklist", "none"]
                   },
                   "online": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "match_last_seen"
-                    ]
+                    "enum": ["all", "match_last_seen"]
                   },
                   "last": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "contacts",
-                      "contact_blacklist",
-                      "none"
-                    ]
+                    "enum": ["all", "contacts", "contact_blacklist", "none"]
                   },
                   "groupadd": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "contacts",
-                      "contact_blacklist"
-                    ]
+                    "enum": ["all", "contacts", "contact_blacklist"]
                   }
                 }
               }
@@ -5256,9 +5025,7 @@
       "post": {
         "operationId": "createGroup",
         "summary": "Create Group",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5282,11 +5049,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "subject",
-                  "description",
-                  "participants"
-                ],
+                "required": ["subject", "description", "participants"],
                 "properties": {
                   "subject": {
                     "type": "object",
@@ -5319,9 +5082,7 @@
     "/group/updateGroupPicture/{instance}": {
       "post": {
         "summary": "Update group picture",
-        "tags": [
-          "Update group picture"
-        ],
+        "tags": ["Update group picture"],
         "deprecated": false,
         "security": [
           {
@@ -5354,9 +5115,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "image"
-                ],
+                "required": ["image"],
                 "properties": {
                   "image": {
                     "type": "string",
@@ -5379,9 +5138,7 @@
       "post": {
         "operationId": "updateGroupSubject",
         "summary": "Update Group Subject",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5414,9 +5171,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "subject"
-                ],
+                "required": ["subject"],
                 "properties": {
                   "subject": {
                     "type": "string",
@@ -5439,9 +5194,7 @@
       "post": {
         "operationId": "updateGroupDescription",
         "summary": "Update Group Description",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5474,9 +5227,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "description"
-                ],
+                "required": ["description"],
                 "properties": {
                   "description": {
                     "type": "string",
@@ -5499,9 +5250,7 @@
       "get": {
         "operationId": "fetchInviteCode",
         "summary": "Fetch Group Invite Code",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5561,9 +5310,7 @@
       "get": {
         "operationId": "fetchInviteCode",
         "summary": "Fetch Group Invite Code",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5603,9 +5350,7 @@
       "post": {
         "operationId": "fetchInviteCode",
         "summary": "Fetch Group Invite Code",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5645,9 +5390,7 @@
       "post": {
         "operationId": "sendGroupInvite",
         "summary": "Send Group Invite",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5671,11 +5414,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "groupJid",
-                  "description",
-                  "numbers"
-                ],
+                "required": ["groupJid", "description", "numbers"],
                 "properties": {
                   "groupJid": {
                     "type": "string",
@@ -5729,9 +5468,7 @@
       "get": {
         "operationId": "findGroupByInviteCode",
         "summary": "Find Group By Invite Code",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5770,9 +5507,7 @@
       "get": {
         "operationId": "findGroupByJid",
         "summary": "Find Group By Remote JID",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -5905,9 +5640,7 @@
       "get": {
         "operationId": "fetchAllGroups",
         "summary": "Fetch All Groups",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6034,9 +5767,7 @@
       "get": {
         "operationId": "fetchAllGroupMembers",
         "summary": "Fetch All Group Members",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6086,9 +5817,7 @@
                             "description": "The role of the participant (e.g., 'admin', 'superadmin')."
                           }
                         },
-                        "required": [
-                          "id"
-                        ]
+                        "required": ["id"]
                       },
                       "description": "List of participants in the group."
                     }
@@ -6112,9 +5841,7 @@
       "post": {
         "operationId": "updateParticipant",
         "summary": "Update Group Members",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6150,12 +5877,7 @@
                 "properties": {
                   "action": {
                     "type": "string",
-                    "enum": [
-                      "add",
-                      "remove",
-                      "promote",
-                      "demote"
-                    ]
+                    "enum": ["add", "remove", "promote", "demote"]
                   },
                   "participants": {
                     "type": "array",
@@ -6181,9 +5903,7 @@
       "post": {
         "operationId": "updateSetting",
         "summary": "Update Group Settings",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6244,9 +5964,7 @@
       "post": {
         "operationId": "toggleEphemeral",
         "summary": "Toggle Ephemeral Group Messages",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6279,9 +5997,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "expiration"
-                ],
+                "required": ["expiration"],
                 "properties": {
                   "expiration": {
                     "type": "integer",
@@ -6304,9 +6020,7 @@
       "delete": {
         "operationId": "leaveGroup",
         "summary": "Leave Group",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6346,9 +6060,7 @@
       "post": {
         "operationId": "setTypebot",
         "summary": "Create Typebot",
-        "tags": [
-          "Typebot Controller"
-        ],
+        "tags": ["Typebot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6461,9 +6173,7 @@
       "post": {
         "operationId": "startTypebot",
         "summary": "Start Typebot",
-        "tags": [
-          "Typebot Controller"
-        ],
+        "tags": ["Typebot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6537,9 +6247,7 @@
       "post": {
         "operationId": "startTypebot",
         "summary": "Change Session Status",
-        "tags": [
-          "Typebot Controller"
-        ],
+        "tags": ["Typebot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6589,9 +6297,7 @@
       "post": {
         "operationId": "startTypebot",
         "summary": "Change Session Status",
-        "tags": [
-          "Typebot Controller"
-        ],
+        "tags": ["Typebot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6685,9 +6391,7 @@
       "get": {
         "operationId": "findTypebot",
         "summary": "Find Typebot",
-        "tags": [
-          "Typebot Controller"
-        ],
+        "tags": ["Typebot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6718,9 +6422,7 @@
       "get": {
         "operationId": "findTypebot",
         "summary": "Find Typebot",
-        "tags": [
-          "Typebot Controller"
-        ],
+        "tags": ["Typebot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6751,9 +6453,7 @@
       "get": {
         "operationId": "findTypebot",
         "summary": "Find Typebot",
-        "tags": [
-          "Typebot Controller"
-        ],
+        "tags": ["Typebot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6793,9 +6493,7 @@
       "get": {
         "operationId": "findTypebot",
         "summary": "Find session typebot",
-        "tags": [
-          "Typebot Controller"
-        ],
+        "tags": ["Typebot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6835,9 +6533,7 @@
       "post": {
         "operationId": "changeTypebotStatus",
         "summary": "Change Typebot Status",
-        "tags": [
-          "Typebot Controller"
-        ],
+        "tags": ["Typebot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -6960,9 +6656,7 @@
       "delete": {
         "operationId": "changeTypebotStatus",
         "summary": "Delete Status",
-        "tags": [
-          "Typebot Controller"
-        ],
+        "tags": ["Typebot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7002,9 +6696,7 @@
       "post": {
         "operationId": "setChatwoot",
         "summary": "Set Chatwoot",
-        "tags": [
-          "Chatwoot Controller"
-        ],
+        "tags": ["Chatwoot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7132,9 +6824,7 @@
       "get": {
         "operationId": "findChatwoot",
         "summary": "Find Chatwoot",
-        "tags": [
-          "Chatwoot Controller"
-        ],
+        "tags": ["Chatwoot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7165,9 +6855,7 @@
       "post": {
         "operationId": "setSQS",
         "summary": "Set SQS",
-        "tags": [
-          "SQS Controller"
-        ],
+        "tags": ["SQS Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7191,9 +6879,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "sqs"
-                ],
+                "required": ["sqs"],
                 "properties": {
                   "sqs": {
                     "type": "object",
@@ -7253,9 +6939,7 @@
       "get": {
         "operationId": "findSQS",
         "summary": "Find SQS",
-        "tags": [
-          "SQS Controller"
-        ],
+        "tags": ["SQS Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7286,9 +6970,7 @@
       "post": {
         "operationId": "setRabbitMQ",
         "summary": "Set RabbitMQ",
-        "tags": [
-          "RabbitMQ Controller"
-        ],
+        "tags": ["RabbitMQ Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7312,9 +6994,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "rabbitmq"
-                ],
+                "required": ["rabbitmq"],
                 "properties": {
                   "rabbitmq": {
                     "type": "object",
@@ -7374,9 +7054,7 @@
       "get": {
         "operationId": "findRabbitMQ",
         "summary": "Find RabbitMQ",
-        "tags": [
-          "RabbitMQ Controller"
-        ],
+        "tags": ["RabbitMQ Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7407,9 +7085,7 @@
       "post": {
         "operationId": "setWebsocket",
         "summary": "Set Websocket",
-        "tags": [
-          "Websocket Controller"
-        ],
+        "tags": ["Websocket Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7433,9 +7109,7 @@
             "application/json": {
               "schema": {
                 "type": "object",
-                "required": [
-                  "websocket"
-                ],
+                "required": ["websocket"],
                 "properties": {
                   "websocket": {
                     "type": "object",
@@ -7495,9 +7169,7 @@
       "get": {
         "operationId": "findWebsocket",
         "summary": "Find Websocket",
-        "tags": [
-          "Websocket Controller"
-        ],
+        "tags": ["Websocket Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7528,9 +7200,7 @@
       "post": {
         "operationId": "createBotOpenAI",
         "summary": "Create OpenAI",
-        "tags": [
-          "OpenIA Controller"
-        ],
+        "tags": ["OpenIA Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7696,9 +7366,7 @@
       "get": {
         "operationId": "findBotOpenAI",
         "summary": "Find OpenAI Bots",
-        "tags": [
-          "OpenIA Controller"
-        ],
+        "tags": ["OpenIA Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7729,9 +7397,7 @@
       "get": {
         "operationId": "findBotOpenAI",
         "summary": "Find OpenAI Bot",
-        "tags": [
-          "OpenIA Controller"
-        ],
+        "tags": ["OpenIA Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7771,9 +7437,7 @@
       "delete": {
         "operationId": "deleteBotOpenAI",
         "summary": "Delete OpenAI Bot",
-        "tags": [
-          "OpenIA Controller"
-        ],
+        "tags": ["OpenIA Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7813,9 +7477,7 @@
       "put": {
         "operationId": "updateBotOpenAI",
         "summary": "Update OpenAI Bot",
-        "tags": [
-          "OpenIA Controller"
-        ],
+        "tags": ["OpenIA Controller"],
         "deprecated": false,
         "security": [
           {
@@ -7861,10 +7523,7 @@
                   },
                   "botType": {
                     "type": "string",
-                    "enum": [
-                      "assistant",
-                      "chatCompletion"
-                    ],
+                    "enum": ["assistant", "chatCompletion"],
                     "description": "The type of bot (either 'assistant' or 'chatCompletion')"
                   },
                   "assistantId": {
@@ -7906,10 +7565,7 @@
                   },
                   "triggerType": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "keyword"
-                    ],
+                    "enum": ["all", "keyword"],
                     "description": "The trigger type for the bot (e.g., 'keyword' or 'all')"
                   },
                   "triggerOperator": {
@@ -7968,12 +7624,7 @@
                     "description": "List of JIDs to ignore"
                   }
                 },
-                "required": [
-                  "enabled",
-                  "openaiCredsId",
-                  "botType",
-                  "model"
-                ]
+                "required": ["enabled", "openaiCredsId", "botType", "model"]
               }
             }
           }
@@ -7990,9 +7641,7 @@
       "post": {
         "operationId": "credsBotOpenAI",
         "summary": "Creds OpenAI Bot",
-        "tags": [
-          "OpenIA Controller"
-        ],
+        "tags": ["OpenIA Controller"],
         "deprecated": false,
         "security": [
           {
@@ -8028,10 +7677,7 @@
                     "description": ""
                   }
                 },
-                "required": [
-                  "apiKey",
-                  "name"
-                ]
+                "required": ["apiKey", "name"]
               }
             }
           }
@@ -8046,9 +7692,7 @@
       "get": {
         "operationId": "getBotOpenAICreds",
         "summary": "Find OpenAI Creds",
-        "tags": [
-          "OpenIA Controller"
-        ],
+        "tags": ["OpenIA Controller"],
         "deprecated": false,
         "security": [
           {
@@ -8079,9 +7723,7 @@
       "delete": {
         "operationId": "deleteCredsOpenAI",
         "summary": "Delete OpenAI Creds",
-        "tags": [
-          "OpenIA Controller"
-        ],
+        "tags": ["OpenIA Controller"],
         "deprecated": false,
         "security": [
           {
@@ -8121,9 +7763,7 @@
       "post": {
         "operationId": "setOpenAISettings",
         "summary": "Set OpenAI Bot Settings",
-        "tags": [
-          "OpenAI Controller"
-        ],
+        "tags": ["OpenAI Controller"],
         "description": "Set settings for an OpenAI bot instance.",
         "security": [
           {
@@ -8248,9 +7888,7 @@
       "get": {
         "operationId": "findSettingsOpenAI",
         "summary": "Find OpenAI Settings",
-        "tags": [
-          "OpenIA Controller"
-        ],
+        "tags": ["OpenIA Controller"],
         "deprecated": false,
         "security": [
           {
@@ -8281,9 +7919,7 @@
       "post": {
         "operationId": "changeOpenAIStatus",
         "summary": "Change OpenAI Bot Status",
-        "tags": [
-          "OpenAI Controller"
-        ],
+        "tags": ["OpenAI Controller"],
         "description": "Changes the status of the OpenAI bot instance.",
         "security": [
           {
@@ -8315,18 +7951,11 @@
                   },
                   "status": {
                     "type": "string",
-                    "enum": [
-                      "opened",
-                      "paused",
-                      "closed"
-                    ],
+                    "enum": ["opened", "paused", "closed"],
                     "description": "Status of the bot instance. Possible values: 'opened', 'paused', 'closed'"
                   }
                 },
-                "required": [
-                  "remoteJid",
-                  "status"
-                ]
+                "required": ["remoteJid", "status"]
               }
             }
           }
@@ -8365,9 +7994,7 @@
       "get": {
         "operationId": "fetchSessions",
         "summary": "Fetch sessions of the OpenAI bot instance",
-        "tags": [
-          "OpenAI Controller"
-        ],
+        "tags": ["OpenAI Controller"],
         "description": "Fetches the sessions of the specified OpenAI bot instance.",
         "security": [
           {
@@ -8427,9 +8054,7 @@
       "post": {
         "operationId": "createDifyBot",
         "summary": "Create a new Dify bot instance",
-        "tags": [
-          "Dify Controller"
-        ],
+        "tags": ["Dify Controller"],
         "description": "Creates a new Dify bot with the provided configuration",
         "security": [
           {
@@ -8460,12 +8085,7 @@
                   },
                   "botType": {
                     "type": "string",
-                    "enum": [
-                      "chatBot",
-                      "textGenerator",
-                      "agent",
-                      "workflow"
-                    ]
+                    "enum": ["chatBot", "textGenerator", "agent", "workflow"]
                   },
                   "apiUrl": {
                     "type": "string"
@@ -8475,10 +8095,7 @@
                   },
                   "triggerType": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "keyword"
-                    ]
+                    "enum": ["all", "keyword"]
                   },
                   "triggerOperator": {
                     "type": "string",
@@ -8525,12 +8142,7 @@
                     }
                   }
                 },
-                "required": [
-                  "enabled",
-                  "botType",
-                  "apiUrl",
-                  "apiKey"
-                ]
+                "required": ["enabled", "botType", "apiUrl", "apiKey"]
               }
             }
           }
@@ -8568,9 +8180,7 @@
       "get": {
         "operationId": "fetchDify",
         "summary": "Fetch Bot Dify",
-        "tags": [
-          "OpenAI Controller"
-        ],
+        "tags": ["OpenAI Controller"],
         "description": "Fetches dify bots.",
         "security": [
           {
@@ -8612,9 +8222,7 @@
       "get": {
         "operationId": "findDify",
         "summary": "Find Bot Dify",
-        "tags": [
-          "OpenAI Controller"
-        ],
+        "tags": ["OpenAI Controller"],
         "description": "Update dify bot.",
         "security": [
           {
@@ -8665,9 +8273,7 @@
       "put": {
         "operationId": "updateDifyBot",
         "summary": "Create a new Dify bot instance",
-        "tags": [
-          "Dify Controller"
-        ],
+        "tags": ["Dify Controller"],
         "description": "Update bot Dify",
         "security": [
           {
@@ -8707,12 +8313,7 @@
                   },
                   "botType": {
                     "type": "string",
-                    "enum": [
-                      "chatBot",
-                      "textGenerator",
-                      "agent",
-                      "workflow"
-                    ]
+                    "enum": ["chatBot", "textGenerator", "agent", "workflow"]
                   },
                   "apiUrl": {
                     "type": "string"
@@ -8722,10 +8323,7 @@
                   },
                   "triggerType": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "keyword"
-                    ]
+                    "enum": ["all", "keyword"]
                   },
                   "triggerOperator": {
                     "type": "string",
@@ -8772,12 +8370,7 @@
                     }
                   }
                 },
-                "required": [
-                  "enabled",
-                  "botType",
-                  "apiUrl",
-                  "apiKey"
-                ]
+                "required": ["enabled", "botType", "apiUrl", "apiKey"]
               }
             }
           }
@@ -8806,9 +8399,7 @@
       "post": {
         "operationId": "updateDifySettings",
         "summary": "Atualiza as configurações do bot Dify",
-        "tags": [
-          "Dify Controller"
-        ],
+        "tags": ["Dify Controller"],
         "description": "Atualiza as configurações do bot Dify.",
         "security": [
           {
@@ -8928,9 +8519,7 @@
       "get": {
         "operationId": "findDifySettings",
         "summary": "Find settings dify bot",
-        "tags": [
-          "Dify Controller"
-        ],
+        "tags": ["Dify Controller"],
         "description": "Find settigns dify bot",
         "security": [
           {
@@ -8972,9 +8561,7 @@
       "post": {
         "operationId": "changeDifyBotStatus",
         "summary": "Altera o status do bot Dify",
-        "tags": [
-          "Dify Controller"
-        ],
+        "tags": ["Dify Controller"],
         "description": "Altera o status de um bot Dify. O status pode ser `opened`, `paused`, ou `closed`. O status `closed` encerra a interação do bot.",
         "security": [
           {
@@ -9007,19 +8594,12 @@
                   },
                   "status": {
                     "type": "string",
-                    "enum": [
-                      "opened",
-                      "paused",
-                      "closed"
-                    ],
+                    "enum": ["opened", "paused", "closed"],
                     "description": "Status a ser atribuído ao bot Dify. Os valores válidos são `opened`, `paused` e `closed`.",
                     "example": "closed"
                   }
                 },
-                "required": [
-                  "remoteJid",
-                  "status"
-                ]
+                "required": ["remoteJid", "status"]
               }
             }
           }
@@ -9048,9 +8628,7 @@
       "get": {
         "operationId": "fetchDifyBotSessions",
         "summary": "Recupera as sessões ativas do bot Dify",
-        "tags": [
-          "Dify Controller"
-        ],
+        "tags": ["Dify Controller"],
         "description": "Recupera as sessões ativas de um bot Dify específico, com base no ID do bot (`difyId`) e na instância do bot (`instance`).",
         "security": [
           {
@@ -9100,9 +8678,7 @@
       "post": {
         "operationId": "createN8nBot",
         "summary": "Create a new n8n bot instance",
-        "tags": [
-          "n8n Controller"
-        ],
+        "tags": ["n8n Controller"],
         "description": "Creates a new n8n bot with the provided configuration",
         "security": [
           {
@@ -9142,10 +8718,7 @@
                   },
                   "triggerType": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "keyword"
-                    ]
+                    "enum": ["all", "keyword"]
                   },
                   "triggerOperator": {
                     "type": "string",
@@ -9192,10 +8765,7 @@
                     }
                   }
                 },
-                "required": [
-                  "enabled",
-                  "webhookUrl"
-                ]
+                "required": ["enabled", "webhookUrl"]
               }
             }
           }
@@ -9233,9 +8803,7 @@
       "get": {
         "operationId": "fetchN8n",
         "summary": "Fetch n8n Bot",
-        "tags": [
-          "n8n Controller"
-        ],
+        "tags": ["n8n Controller"],
         "description": "Fetches n8n bots.",
         "security": [
           {
@@ -9277,9 +8845,7 @@
       "get": {
         "operationId": "findN8n",
         "summary": "Find n8n Bot",
-        "tags": [
-          "n8n Controller"
-        ],
+        "tags": ["n8n Controller"],
         "description": "Update n8n bot.",
         "security": [
           {
@@ -9330,9 +8896,7 @@
       "put": {
         "operationId": "updateN8nBot",
         "summary": "Create a new n8n bot instance",
-        "tags": [
-          "n8n Controller"
-        ],
+        "tags": ["n8n Controller"],
         "description": "Update bot n8n",
         "security": [
           {
@@ -9381,10 +8945,7 @@
                   },
                   "triggerType": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "keyword"
-                    ]
+                    "enum": ["all", "keyword"]
                   },
                   "triggerOperator": {
                     "type": "string",
@@ -9431,10 +8992,7 @@
                     }
                   }
                 },
-                "required": [
-                  "enabled",
-                  "webhookUrl"
-                ]
+                "required": ["enabled", "webhookUrl"]
               }
             }
           }
@@ -9463,9 +9021,7 @@
       "post": {
         "operationId": "updateN8nSettings",
         "summary": "Atualiza as configurações do bot n8n",
-        "tags": [
-          "n8n Controller"
-        ],
+        "tags": ["n8n Controller"],
         "description": "Atualiza as configurações do bot n8n.",
         "security": [
           {
@@ -9585,9 +9141,7 @@
       "get": {
         "operationId": "findN8nSettings",
         "summary": "Find settings n8n bot",
-        "tags": [
-          "n8n Controller"
-        ],
+        "tags": ["n8n Controller"],
         "description": "Find settigns n8n bot",
         "security": [
           {
@@ -9629,9 +9183,7 @@
       "post": {
         "operationId": "changeN8nBotStatus",
         "summary": "Altera o status do bot n8n",
-        "tags": [
-          "n8n Controller"
-        ],
+        "tags": ["n8n Controller"],
         "description": "Altera o status de um bot n8n. O status pode ser `opened`, `paused`, ou `closed`. O status `closed` encerra a interação do bot.",
         "security": [
           {
@@ -9664,19 +9216,12 @@
                   },
                   "status": {
                     "type": "string",
-                    "enum": [
-                      "opened",
-                      "paused",
-                      "closed"
-                    ],
+                    "enum": ["opened", "paused", "closed"],
                     "description": "Status a ser atribuído ao bot n8n. Os valores válidos são `opened`, `paused` e `closed`.",
                     "example": "closed"
                   }
                 },
-                "required": [
-                  "remoteJid",
-                  "status"
-                ]
+                "required": ["remoteJid", "status"]
               }
             }
           }
@@ -9705,9 +9250,7 @@
       "get": {
         "operationId": "fetchN8nBotSessions",
         "summary": "Recupera as sessões ativas do bot n8n",
-        "tags": [
-          "n8n Controller"
-        ],
+        "tags": ["n8n Controller"],
         "description": "Recupera as sessões ativas de um bot n8n específico, com base no ID do bot (`n8nId`) e na instância do bot (`instance`).",
         "security": [
           {
@@ -9757,9 +9300,7 @@
       "post": {
         "operationId": "createEvoAIBot",
         "summary": "Create a new evoai bot instance",
-        "tags": [
-          "EvoAI Controller"
-        ],
+        "tags": ["EvoAI Controller"],
         "description": "Creates a new EvoAI bot with the provided configuration",
         "security": [
           {
@@ -9796,10 +9337,7 @@
                   },
                   "triggerType": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "keyword"
-                    ]
+                    "enum": ["all", "keyword"]
                   },
                   "triggerOperator": {
                     "type": "string",
@@ -9846,10 +9384,7 @@
                     }
                   }
                 },
-                "required": [
-                  "enabled",
-                  "agentUrl"
-                ]
+                "required": ["enabled", "agentUrl"]
               }
             }
           }
@@ -9887,9 +9422,7 @@
       "get": {
         "operationId": "fetchEvoAIBot",
         "summary": "Fetch EvoAI Bot",
-        "tags": [
-          "EvoAI Controller"
-        ],
+        "tags": ["EvoAI Controller"],
         "description": "Fetches EvoAI bots.",
         "security": [
           {
@@ -9931,9 +9464,7 @@
       "get": {
         "operationId": "findEvoAIBot",
         "summary": "Find EvoAI Bot",
-        "tags": [
-          "EvoAI Controller"
-        ],
+        "tags": ["EvoAI Controller"],
         "description": "Update EvoAI bot.",
         "security": [
           {
@@ -9984,9 +9515,7 @@
       "put": {
         "operationId": "updateEvoAIBot",
         "summary": "Create a new EvoAI bot instance",
-        "tags": [
-          "EvoAI Controller"
-        ],
+        "tags": ["EvoAI Controller"],
         "description": "Update bot EvoAI",
         "security": [
           {
@@ -10032,10 +9561,7 @@
                   },
                   "triggerType": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "keyword"
-                    ]
+                    "enum": ["all", "keyword"]
                   },
                   "triggerOperator": {
                     "type": "string",
@@ -10082,10 +9608,7 @@
                     }
                   }
                 },
-                "required": [
-                  "enabled",
-                  "agentUrl"
-                ]
+                "required": ["enabled", "agentUrl"]
               }
             }
           }
@@ -10114,9 +9637,7 @@
       "post": {
         "operationId": "updateEvoAISettings",
         "summary": "Atualiza as configurações do bot EvoAI",
-        "tags": [
-          "EvoAI Controller"
-        ],
+        "tags": ["EvoAI Controller"],
         "description": "Atualiza as configurações do bot EvoAI.",
         "security": [
           {
@@ -10236,9 +9757,7 @@
       "get": {
         "operationId": "findEvoAISettings",
         "summary": "Find settings EvoAI bot",
-        "tags": [
-          "EvoAI Controller"
-        ],
+        "tags": ["EvoAI Controller"],
         "description": "Find settigns EvoAI bot",
         "security": [
           {
@@ -10280,9 +9799,7 @@
       "post": {
         "operationId": "changeEvoAIBotStatus",
         "summary": "Altera o status do bot EvoAI",
-        "tags": [
-          "EvoAI Controller"
-        ],
+        "tags": ["EvoAI Controller"],
         "description": "Altera o status de um bot EvoAI. O status pode ser `opened`, `paused`, ou `closed`. O status `closed` encerra a interação do bot.",
         "security": [
           {
@@ -10315,19 +9832,12 @@
                   },
                   "status": {
                     "type": "string",
-                    "enum": [
-                      "opened",
-                      "paused",
-                      "closed"
-                    ],
+                    "enum": ["opened", "paused", "closed"],
                     "description": "Status a ser atribuído ao bot EvoAI. Os valores válidos são `opened`, `paused` e `closed`.",
                     "example": "closed"
                   }
                 },
-                "required": [
-                  "remoteJid",
-                  "status"
-                ]
+                "required": ["remoteJid", "status"]
               }
             }
           }
@@ -10356,9 +9866,7 @@
       "get": {
         "operationId": "fetchEvoAIBotSessions",
         "summary": "Recupera as sessões ativas do bot EvoAI",
-        "tags": [
-          "EvoAI Controller"
-        ],
+        "tags": ["EvoAI Controller"],
         "description": "Recupera as sessões ativas de um bot EvoAI específico, com base no ID do bot (`evoaiId`) e na instância do bot (`instance`).",
         "security": [
           {
@@ -10408,9 +9916,7 @@
       "post": {
         "operationId": "createFlowiseInstance",
         "summary": "Cria uma nova instância do Flowise",
-        "tags": [
-          "Flowise Controller"
-        ],
+        "tags": ["Flowise Controller"],
         "description": "Create Bot Flowise",
         "security": [
           {
@@ -10453,10 +9959,7 @@
                   },
                   "triggerType": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "keyword"
-                    ],
+                    "enum": ["all", "keyword"],
                     "description": "Tipo de gatilho para o bot.",
                     "example": "keyword"
                   },
@@ -10524,9 +10027,7 @@
                       "type": "string"
                     },
                     "description": "Lista de JIDs (identificadores de usuário) que o bot deve ignorar.",
-                    "example": [
-                      "1234567890@s.whatsapp.net"
-                    ]
+                    "example": ["1234567890@s.whatsapp.net"]
                   }
                 },
                 "required": [
@@ -10596,9 +10097,7 @@
       "get": {
         "operationId": "fetchFlowiseBotSessions",
         "summary": "Recupera as sessões ativas do bot Flowise",
-        "tags": [
-          "Dify Controller"
-        ],
+        "tags": ["Dify Controller"],
         "description": "Fetch bots flowise",
         "security": [
           {
@@ -10639,9 +10138,7 @@
       "get": {
         "operationId": "fetchFlowiseBotSessions",
         "summary": "Recupera as sessões ativas do bot Flowise",
-        "tags": [
-          "Dify Controller"
-        ],
+        "tags": ["Dify Controller"],
         "description": "Fetch bots flowise",
         "security": [
           {
@@ -10691,9 +10188,7 @@
       "post": {
         "operationId": "updateFlowiseInstance",
         "summary": "Atualiza uma instância do Flowise",
-        "tags": [
-          "Flowise Controller"
-        ],
+        "tags": ["Flowise Controller"],
         "description": "Update flowise bot",
         "security": [
           {
@@ -10745,10 +10240,7 @@
                   },
                   "triggerType": {
                     "type": "string",
-                    "enum": [
-                      "all",
-                      "keyword"
-                    ],
+                    "enum": ["all", "keyword"],
                     "description": "Tipo de gatilho para o bot.",
                     "example": "keyword"
                   },
@@ -10816,9 +10308,7 @@
                       "type": "string"
                     },
                     "description": "Lista de JIDs (identificadores de usuário) que o bot deve ignorar.",
-                    "example": [
-                      "1234567890@s.whatsapp.net"
-                    ]
+                    "example": ["1234567890@s.whatsapp.net"]
                   }
                 },
                 "required": [
@@ -10888,9 +10378,7 @@
       "delete": {
         "operationId": "deleteBot",
         "summary": "Delete Bot Flowise",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -10930,9 +10418,7 @@
       "post": {
         "operationId": "setlowiseSettings",
         "summary": "Set as configurações do Flowise",
-        "tags": [
-          "Flowise Controller"
-        ],
+        "tags": ["Flowise Controller"],
         "description": "Set Settings Flowise bot",
         "security": [
           {
@@ -11052,9 +10538,7 @@
       "get": {
         "operationId": "fetchFlowiseSessions",
         "summary": "Recupera as sessões ativas do bot Flowise",
-        "tags": [
-          "Dify Controller"
-        ],
+        "tags": ["Dify Controller"],
         "description": "Fetch session flowise",
         "security": [
           {
@@ -11104,9 +10588,7 @@
       "get": {
         "operationId": "fetchFlowiseSettings",
         "summary": "Recupera os configurações do bot flowise",
-        "tags": [
-          "Dify Controller"
-        ],
+        "tags": ["Dify Controller"],
         "description": "Fetch settings flowise",
         "security": [
           {
@@ -11147,9 +10629,7 @@
       "post": {
         "operationId": "changeFlowiseStatus",
         "summary": "Atualiza o status de uma instância Flowise",
-        "tags": [
-          "Flowise Controller"
-        ],
+        "tags": ["Flowise Controller"],
         "description": "Atualiza os settings do bot flowise",
         "security": [
           {
@@ -11183,18 +10663,11 @@
                   "status": {
                     "type": "string",
                     "description": "Novo status para a instância",
-                    "enum": [
-                      "opened",
-                      "paused",
-                      "closed"
-                    ],
+                    "enum": ["opened", "paused", "closed"],
                     "example": "closed"
                   }
                 },
-                "required": [
-                  "remoteJid",
-                  "status"
-                ]
+                "required": ["remoteJid", "status"]
               }
             }
           }
@@ -11255,9 +10728,7 @@
       "post": {
         "operationId": "createEvolutionBot",
         "summary": "Create Evolution Bot",
-        "tags": [
-          "Evolution Bot Controller"
-        ],
+        "tags": ["Evolution Bot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -11389,9 +10860,7 @@
       "get": {
         "operationId": "findEvo",
         "summary": "Find Bot Evo",
-        "tags": [
-          "OpenAI Controller"
-        ],
+        "tags": ["OpenAI Controller"],
         "description": "Update evo bot.",
         "security": [
           {
@@ -11442,9 +10911,7 @@
       "put": {
         "operationId": "updateEvolutionBot",
         "summary": "Update Evolution Bot",
-        "tags": [
-          "Evolution Bot Controller"
-        ],
+        "tags": ["Evolution Bot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -11585,9 +11052,7 @@
       "get": {
         "operationId": "findEvo",
         "summary": "Find Bots Evo",
-        "tags": [
-          "OpenAI Controller"
-        ],
+        "tags": ["OpenAI Controller"],
         "description": "Update evo bots.",
         "security": [
           {
@@ -11629,9 +11094,7 @@
       "delete": {
         "operationId": "deleteBot",
         "summary": "Delete Bot Evolution",
-        "tags": [
-          "Group Controller"
-        ],
+        "tags": ["Group Controller"],
         "deprecated": false,
         "security": [
           {
@@ -11671,9 +11134,7 @@
       "post": {
         "operationId": "createEvolutionBotSettings",
         "summary": "Create Evolution Bot Settings",
-        "tags": [
-          "Evolution Bot Controller"
-        ],
+        "tags": ["Evolution Bot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -11769,9 +11230,7 @@
       "get": {
         "operationId": "findEvolutionBot",
         "summary": "Find EvoBot",
-        "tags": [
-          "Evolution Bot Controller"
-        ],
+        "tags": ["Evolution Bot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -11802,9 +11261,7 @@
       "get": {
         "operationId": "findEvolutionBot",
         "summary": "Find EvoBot session",
-        "tags": [
-          "Evolution Bot Controller"
-        ],
+        "tags": ["Evolution Bot Controller"],
         "deprecated": false,
         "security": [
           {
@@ -11844,9 +11301,7 @@
       "post": {
         "operationId": "changeEvobotStatus",
         "summary": "Change Session Status",
-        "tags": [
-          "Typebot Controller"
-        ],
+        "tags": ["Typebot Controller"],
         "deprecated": false,
         "security": [
           {
