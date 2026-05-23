@@ -144,12 +144,11 @@ async fn test_set_settings_success() {
         "syncFullHistory": true
     });
 
-    // ---- ROBUST FIX: gunakan Matcher::Json, bukan string literal ----
     let mock = server
         .mock("POST", "/settings/set/my-instance")
         .match_header("apikey", "test-api-key")
         .match_header("content-type", "application/json")
-        .match_body(Matcher::Json(expected_body.clone())) // <-- kunci perbaikan
+        .match_body(Matcher::Json(expected_body.clone()))
         .with_status(200)
         .with_header("content-type", "application/json")
         .with_body(mock_response.to_string())
@@ -190,9 +189,6 @@ async fn test_set_settings_validation_invalid_instance() {
         .sync_full_history(false)
         .build();
 
-    // Tidak perlu client nyata, cukup panggil fungsi dengan client dummy tapi skip validasi instans?
-    // Lebih baik buat client dummy yang tidak akan dipakai karena error duluan.
-    // Gunakan Config dummy dengan base_url tidak penting.
     let dummy_config = Config::new("http://dummy", "dummy");
     let dummy_client = Client::new(dummy_config).unwrap();
 
