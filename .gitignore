@@ -1,3 +1,4 @@
 /target
 /dev
 .env
+openapi-v2.json
