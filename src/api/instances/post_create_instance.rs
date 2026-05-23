@@ -22,7 +22,7 @@ impl Default for Integration {
 
 #[derive(Debug, Clone, Serialize, Deserialize, Default)]
 #[serde(rename_all = "camelCase", default)]
-pub struct WebhookConfig {
+pub struct InstanceWebhookConfig {
     pub url: Option<String>,
 
     pub by_events: bool,
@@ -137,7 +137,7 @@ pub struct CreateInstanceRequest {
     pub proxy_password: Option<String>,
 
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub webhook: Option<WebhookConfig>,
+    pub webhook: Option<InstanceWebhookConfig>,
     #[serde(skip_serializing_if = "Option::is_none")]
     pub rabbitmq: Option<RabbitMqConfig>,
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -184,7 +184,7 @@ pub struct CreateInstanceRequestBuilder {
     proxy_protocol: Option<String>,
     proxy_username: Option<String>,
     proxy_password: Option<String>,
-    webhook: Option<WebhookConfig>,
+    webhook: Option<InstanceWebhookConfig>,
     rabbitmq: Option<RabbitMqConfig>,
     sqs: Option<SqsConfig>,
     chatwoot: Option<ChatwootConfig>,
@@ -274,7 +274,7 @@ impl CreateInstanceRequestBuilder {
         self
     }
 
-    pub fn with_webhook(mut self, config: WebhookConfig) -> Self {
+    pub fn with_webhook(mut self, config: InstanceWebhookConfig) -> Self {
         self.webhook = Some(config);
         self
     }
