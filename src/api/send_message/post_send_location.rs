@@ -35,7 +35,7 @@ impl SendLocationRequest {
     }
 
     pub fn validate(&self) -> Result<()> {
-        if self.number.is_empty() {
+        if self.number.trim().is_empty() {
             return Err(WapiError::InvalidParameter("number cannot be empty".into()));
         }
         let trimmed = self.number.trim_start_matches('+');
@@ -44,14 +44,17 @@ impl SendLocationRequest {
                 "number must contain only digits and an optional leading '+'".into(),
             ));
         }
-        if self.name.is_empty() {
+
+        if self.name.trim().is_empty() {
             return Err(WapiError::InvalidParameter("name cannot be empty".into()));
         }
-        if self.address.is_empty() {
+
+        if self.address.trim().is_empty() {
             return Err(WapiError::InvalidParameter(
                 "address cannot be empty".into(),
             ));
         }
+
         if !(-90.0..=90.0).contains(&self.latitude) {
             return Err(WapiError::InvalidParameter(
                 "latitude must be between -90 and 90".into(),
@@ -62,6 +65,7 @@ impl SendLocationRequest {
                 "longitude must be between -180 and 180".into(),
             ));
         }
+
         Ok(())
     }
 }
@@ -93,12 +97,12 @@ impl SendLocationRequestBuilder {
         self.address = Some(address.into());
         self
     }
-    pub fn latitude(mut self, lat: f64) -> Self {
-        self.latitude = Some(lat);
+    pub fn latitude(mut self, latitude: f64) -> Self {
+        self.latitude = Some(latitude);
         self
     }
-    pub fn longitude(mut self, lon: f64) -> Self {
-        self.longitude = Some(lon);
+    pub fn longitude(mut self, longitude: f64) -> Self {
+        self.longitude = Some(longitude);
         self
     }
     pub fn delay(mut self, delay: u64) -> Self {
@@ -150,9 +154,25 @@ impl SendLocationRequestBuilder {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct LocationMessage {
+    pub degrees_latitude: f64,
+    pub degrees_longitude: f64,
+    pub name: String,
+    pub address: String,
+    pub context_info: serde_json::Value,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MessageResponse {
+    pub location_message: LocationMessage,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct SendLocationResponse {
     pub key: MessageKey,
-    pub message: serde_json::Value,
+    pub message: MessageResponse,
     pub message_timestamp: String,
     pub status: String,
 }
