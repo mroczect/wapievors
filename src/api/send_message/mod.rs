@@ -1,3 +1,5 @@
+#![allow(ambiguous_glob_reexports)]
+
 pub mod post_send_buttons;
 pub mod post_send_contact;
 pub mod post_send_list;
