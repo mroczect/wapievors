@@ -1,0 +1,24 @@
+Send Message
+
+    POST
+    Send Plain Text
+    POST
+    Send Status
+    POST
+    Send Media
+    POST
+    Send WhatsApp Audio
+    POST
+    Send Sticker
+    POST
+    Send Location
+    POST
+    Send Contact
+    POST
+    Send Reaction
+    POST
+    Send Poll
+    POST
+    Send List
+    POST
+    Send Buttons
