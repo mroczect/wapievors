@@ -32,7 +32,7 @@ impl SendWhatsAppAudioRequest {
     }
 
     pub fn validate(&self) -> Result<()> {
-        if self.number.is_empty() {
+        if self.number.trim().is_empty() {
             return Err(WapiError::InvalidParameter("number cannot be empty".into()));
         }
         let trimmed = self.number.trim_start_matches('+');
@@ -41,7 +41,7 @@ impl SendWhatsAppAudioRequest {
                 "number must contain only digits and an optional leading '+'".into(),
             ));
         }
-        if self.audio.is_empty() {
+        if self.audio.trim().is_empty() {
             return Err(WapiError::InvalidParameter("audio cannot be empty".into()));
         }
         Ok(())
@@ -88,6 +88,7 @@ impl SendWhatsAppAudioRequestBuilder {
         self.quoted = Some(quoted);
         self
     }
+
     pub fn build(self) -> Result<SendWhatsAppAudioRequest> {
         Ok(SendWhatsAppAudioRequest {
             number: self
@@ -107,9 +108,30 @@ impl SendWhatsAppAudioRequestBuilder {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct AudioMessage {
+    pub url: String,
+    pub mimetype: String,
+    pub file_sha256: String,
+    pub file_length: String,
+    pub seconds: i32,
+    pub ptt: bool,
+    pub media_key: String,
+    pub file_enc_sha256: String,
+    pub direct_path: String,
+    pub media_key_timestamp: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MessageResponse {
+    pub audio_message: AudioMessage,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct SendWhatsAppAudioResponse {
     pub key: MessageKey,
-    pub message: serde_json::Value,
+    pub message: MessageResponse,
     pub message_timestamp: String,
     pub status: String,
 }
