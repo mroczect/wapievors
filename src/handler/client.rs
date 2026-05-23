@@ -1,42 +1,55 @@
 use crate::handler::config::Config;
 use crate::handler::error::{Result, WapiError};
-use crate::handler::traits::ApiEndpoint;
-use reqwest::{Client as ReqwestClient, Method, RequestBuilder, header};
-use std::time::{Duration, Instant};
+use crate::handler::traits::AsyncEndpoint;
+use reqwest::{Client as ReqwestClient, Method, RequestBuilder};
+use std::time::Duration;
 use tracing::{instrument, trace};
 
-const DEFAULT_TIMEOUT: Duration = Duration::from_secs(30);
 const APP_USER_AGENT: &str = concat!("wapievors/", env!("CARGO_PKG_VERSION"));
 
 #[derive(Debug, Clone)]
 pub struct Client {
-    pub config: Config,
+    config: Config,
     http: ReqwestClient,
 }
 
 impl Client {
     pub fn new(config: Config) -> Result<Self> {
-        config.validate().map_err(WapiError::Config)?;
-        let mut default_headers = header::HeaderMap::new();
-        default_headers.insert("apikey", config.api_key.parse().unwrap());
+        config.validate()?;
+        let mut default_headers = reqwest::header::HeaderMap::new();
+        default_headers.insert(
+            "apikey",
+            config
+                .api_key
+                .parse()
+                .map_err(|_| WapiError::Config("Invalid API key header".into()))?,
+        );
+        let timeout = Duration::from_secs(config.timeout_secs);
 
         let http = ReqwestClient::builder()
             .default_headers(default_headers)
-            .timeout(DEFAULT_TIMEOUT)
+            .timeout(timeout)
             .user_agent(APP_USER_AGENT)
             .tcp_keepalive(Duration::from_secs(60))
             .pool_idle_timeout(Duration::from_secs(90))
-            .build()?;
+            .build()
+            .map_err(WapiError::Http)?;
+
         Ok(Self { config, http })
     }
 
     pub fn from_env() -> Result<Self> {
-        let config = crate::handler::env::load_config_from_env()?;
+        let config = crate::handler::config::from_env()?;
         Self::new(config)
     }
 
-    pub fn request(&self, method: Method, path: &str) -> RequestBuilder {
-        let url = format!("{}{}", self.config.base_url, path);
+    pub fn config(&self) -> &Config {
+        &self.config
+    }
+
+    pub(crate) fn request(&self, method: Method, path: &str) -> RequestBuilder {
+        let base = self.config.normalized_base_url();
+        let url = format!("{}{}", base, path);
         self.http.request(method, url)
     }
 
@@ -45,26 +58,37 @@ impl Client {
         let req = req.build().map_err(|e| WapiError::Http(e.into()))?;
         let method = req.method().clone();
         let url = req.url().clone();
-        let start = Instant::now();
 
-        trace!(?req, "→ Outgoing request");
+        trace!(?req, "→ Sending request");
         let response = self.http.execute(req).await?;
-        let elapsed = start.elapsed();
         let status = response.status();
-        trace!(?status, ?elapsed, ?response, "← Incoming response");
-
         let full_body = response.text().await?;
+
+        trace!(?status, body = ?full_body, "← Received response");
+
         if !status.is_success() {
-            let err_msg = serde_json::from_str::<crate::handler::types::ErrorResponse>(&full_body)
-                .map(|e| e.error)
-                .unwrap_or_else(|_| "Unknown error".to_string());
-            return Err(WapiError::Api {
-                status: status.as_u16(),
-                method: method.to_string(),
-                url: url.to_string(),
-                message: err_msg,
-                body: Some(full_body),
-            });
+            let err_msg =
+                match serde_json::from_str::<crate::handler::types::ErrorResponse>(&full_body) {
+                    Ok(err) => err.error,
+                    Err(_) => serde_json::from_str::<serde_json::Value>(&full_body)
+                        .ok()
+                        .and_then(|v| v.get("message").and_then(|m| m.as_str()).map(String::from))
+                        .unwrap_or_else(|| "Unknown error".into()),
+                };
+
+            let error = match status.as_u16() {
+                401 => WapiError::Unauthorized(err_msg),
+                429 => WapiError::RateLimited,
+                404 => WapiError::NotFound(err_msg),
+                _ => WapiError::Api {
+                    status: status.as_u16(),
+                    method: method.to_string(),
+                    url: url.to_string(),
+                    message: err_msg,
+                    body: Some(full_body),
+                },
+            };
+            return Err(error);
         }
 
         if let Ok(api_resp) =
@@ -72,11 +96,12 @@ impl Client {
         {
             return Ok(api_resp.data);
         }
+
         serde_json::from_str::<T>(&full_body)
             .map_err(|e| WapiError::ResponseFormat(format!("{}", e)))
     }
 
-    pub async fn execute_trait<E: ApiEndpoint>(&self, endpoint: &E) -> Result<E::Response> {
+    pub async fn execute_endpoint<E: AsyncEndpoint>(&self, endpoint: &E) -> Result<E::Response> {
         let method = endpoint.method();
         let path = endpoint.path();
         let mut req = self.request(method, &path);
@@ -89,22 +114,25 @@ impl Client {
     pub async fn get<T: serde::de::DeserializeOwned>(&self, path: &str) -> Result<T> {
         self.execute(self.request(Method::GET, path)).await
     }
-    pub async fn post<T: serde::de::DeserializeOwned, B: serde::Serialize>(
-        &self,
-        path: &str,
-        body: &B,
-    ) -> Result<T> {
+
+    pub async fn post<T, B>(&self, path: &str, body: &B) -> Result<T>
+    where
+        T: serde::de::DeserializeOwned,
+        B: serde::Serialize + ?Sized,
+    {
         self.execute(self.request(Method::POST, path).json(body))
             .await
     }
-    pub async fn put<T: serde::de::DeserializeOwned, B: serde::Serialize>(
-        &self,
-        path: &str,
-        body: &B,
-    ) -> Result<T> {
+
+    pub async fn put<T, B>(&self, path: &str, body: &B) -> Result<T>
+    where
+        T: serde::de::DeserializeOwned,
+        B: serde::Serialize + ?Sized,
+    {
         self.execute(self.request(Method::PUT, path).json(body))
             .await
     }
+
     pub async fn delete<T: serde::de::DeserializeOwned>(&self, path: &str) -> Result<T> {
         self.execute(self.request(Method::DELETE, path)).await
     }
