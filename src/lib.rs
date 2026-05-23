@@ -1,3 +1,5 @@
+#![allow(unused_imports)]
+pub mod api;
 pub mod handler;
 
 pub mod prelude {
