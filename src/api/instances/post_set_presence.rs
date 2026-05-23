@@ -55,7 +55,7 @@ impl SetPresenceRequestBuilder {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
 pub struct SetPresenceResponse {}
 
 pub struct SetPresence {
