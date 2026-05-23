@@ -42,14 +42,14 @@ macro_rules! define_endpoint {
 macro_rules! api_endpoint_fn {
     ($fn_name:ident, $endpoint:ident, () -> $res:ty) => {
         pub async fn $fn_name(
-            client: &$crate::handler::Client,
+            client: &$crate::handler::client,
         ) -> $crate::handler::error::Result<$res> {
             client.execute_trait(&$endpoint).await
         }
     };
     ($fn_name:ident, $endpoint:ident, ($body:expr) -> $res:ty) => {
         pub async fn $fn_name(
-            client: &$crate::handler::Client,
+            client: &$crate::handler::client,
             body: $crate::paste!(),
         ) -> $crate::handler::error::Result<$res> {
             client.execute_trait(&$endpoint { body: Some(body) }).await
