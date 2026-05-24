@@ -199,7 +199,11 @@ async fn test_send_list_success() {
         "key": dummy_message_key(),
         "message": {
             "messageContextInfo": { "messageSecret": "secret123" },
-            "pollCreationMessage": { "name": "fake", "options": [] }
+            "pollCreationMessage": {
+                "name": "fake",
+                "options": [],
+                "selectableOptionsCount": 1
+            }
         },
         "messageTimestamp": "1234567890",
         "status": "success"
@@ -487,8 +491,7 @@ async fn test_send_sticker_success() {
         .with_body(mock_response.to_string())
         .create();
 
-    let response = client.send_sticker("my-instance", &request).await.unwrap();
-    assert!(std::mem::size_of_val(&response) >= 0);
+    let _response = client.send_sticker("my-instance", &request).await.unwrap();
     mock.assert();
 }
 
